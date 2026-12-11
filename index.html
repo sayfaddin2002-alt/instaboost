@@ -65,7 +65,7 @@ from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
 import {
  getAuth, GoogleAuthProvider,
- signInWithRedirect, getRedirectResult,
+ signInWithPopup,
  onAuthStateChanged, signOut
 } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
@@ -93,7 +93,7 @@ const logoutBtn = document.getElementById("logoutBtn");
 loginBtn.addEventListener("click", async () => {
  try {
   message.textContent = "جارٍ تحويلك إلى Google...";
-  await signInWithRedirect(auth, provider);
+  await signInWithPopup(auth, provider);
  } catch(error) {
   message.textContent = "تعذر تسجيل الدخول: " + error.message;
  }
@@ -103,9 +103,7 @@ logoutBtn.addEventListener("click", async () => {
  await signOut(auth);
 });
 
-getRedirectResult(auth).catch(error => {
- message.textContent = "حدث خطأ في الدخول: " + error.message;
-});
+
 
 onAuthStateChanged(auth, async user => {
  if (!user) {
